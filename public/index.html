@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskFlow — Full-Stack Task Board</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-badge" aria-hidden="true">TF</span>
+          <div>
+            <h1>TaskFlow</h1>
+            <p class="subtitle">Full-stack task &amp; sprint board</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="clear-completed-btn" class="btn btn-ghost" type="button">
+            Clear Completed
+          </button>
+          <button id="new-task-btn" class="btn btn-primary" type="button">
+            + New Task
+          </button>
+        </div>
+      </header>
+
+      <section class="stats-grid" aria-label="Task statistics">
+        <article class="stat-card">
+          <span class="stat-label">Total Tasks</span>
+          <strong id="stat-total" class="stat-value">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">To Do</span>
+          <strong id="stat-todo" class="stat-value">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">In Progress</span>
+          <strong id="stat-in-progress" class="stat-value">0</strong>
+        </article>
+        <article class="stat-card stat-card-accent">
+          <div class="stat-row">
+            <span class="stat-label">Completion</span>
+            <strong id="stat-rate" class="stat-value">0%</strong>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="toolbar" aria-label="Filter tasks">
+        <label class="search-field">
+          <span class="sr-only">Search tasks</span>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search by title or description..."
+            autocomplete="off"
+          />
+        </label>
+        <label class="select-field">
+          <span>Priority</span>
+          <select id="priority-filter">
+            <option value="all">All</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </label>
+        <label class="select-field">
+          <span>Status</span>
+          <select id="status-filter">
+            <option value="all">All</option>
+            <option value="todo">To Do</option>
+            <option value="in_progress">In Progress</option>
+            <option value="done">Done</option>
+          </select>
+        </label>
+      </section>
+
+      <main class="board" aria-label="Kanban task board">
+        <section class="column" data-column="todo">
+          <div class="column-header">
+            <h2>To Do</h2>
+            <span id="count-todo" class="column-count">0</span>
+          </div>
+          <div id="list-todo" class="task-list"></div>
+        </section>
+
+        <section class="column" data-column="in_progress">
+          <div class="column-header">
+            <h2>In Progress</h2>
+            <span id="count-in_progress" class="column-count">0</span>
+          </div>
+          <div id="list-in_progress" class="task-list"></div>
+        </section>
+
+        <section class="column" data-column="done">
+          <div class="column-header">
+            <h2>Done</h2>
+            <span id="count-done" class="column-count">0</span>
+          </div>
+          <div id="list-done" class="task-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="task-dialog" class="task-dialog" aria-labelledby="dialog-title">
+      <form id="task-form" method="dialog" novalidate>
+        <div class="dialog-header">
+          <h2 id="dialog-title">New Task</h2>
+          <button id="close-dialog-btn" class="icon-btn" type="button" aria-label="Close">
+            ✕
+          </button>
+        </div>
+
+        <div class="form-grid">
+          <label class="form-field">
+            <span>Title *</span>
+            <input
+              id="field-title"
+              name="title"
+              type="text"
+              maxlength="120"
+              required
+              placeholder="e.g., Implement OAuth callback"
+            />
+          </label>
+
+          <label class="form-field">
+            <span>Description</span>
+            <textarea
+              id="field-description"
+              name="description"
+              rows="3"
+              maxlength="1000"
+              placeholder="Optional acceptance criteria or notes..."
+            ></textarea>
+          </label>
+
+          <div class="form-row">
+            <label class="form-field">
+              <span>Status</span>
+              <select id="field-status" name="status">
+                <option value="todo">To Do</option>
+                <option value="in_progress">In Progress</option>
+                <option value="done">Done</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>Priority</span>
+              <select id="field-priority" name="priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>Due Date</span>
+              <input id="field-due-date" name="dueDate" type="date" />
+            </label>
+          </div>
+        </div>
+
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+
+        <div class="dialog-actions">
+          <button id="cancel-dialog-btn" class="btn btn-ghost" type="button">Cancel</button>
+          <button id="save-task-btn" class="btn btn-primary" type="submit">Save Task</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
